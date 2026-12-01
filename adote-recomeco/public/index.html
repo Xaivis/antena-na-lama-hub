@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Adote um Recomeço Verificado · Doação Auditada por IA (RMR)</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="brandHomeBtn" class="brand brand-btn" type="button">
+      <img src="/icon.svg" alt="Adote um Recomeço" class="brand-icon" />
+      <div>
+        <h1>Adote um Recomeço</h1>
+        <p>Doação Verificada por IA · Antifraude 48h</p>
+      </div>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <button class="nav-tab active" data-view="home" type="button">🌿 Início</button>
+      <button class="nav-tab" data-view="request" type="button">📸 Pedir Ajuda</button>
+      <button class="nav-tab" data-view="donate" type="button">🤝 Doar / ONG</button>
+    </nav>
+
+    <div class="status-group">
+      <span id="headerFraudPill" class="pill pill-shield">🛡️ 0 fraudes barradas</span>
+    </div>
+  </header>
+
+  <!-- TELA 1: INÍCIO ILUSTRADO -->
+  <main id="homeView" class="container">
+    <section class="hero-card">
+      <div class="hero-media">
+        <img
+          src="/assets/adoterecomeco-hero.svg"
+          alt="Ilustração de entrega solidária verificada de colchão, roupas e cesta básica no Recife"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">🤝 ETAPA DEPOIS · DOAÇÃO AUDITADA POR IA</span>
+        <h2>Ajuda que chega a quem perdeu tudo hoje — sem golpe de foto antiga.</h2>
+        <p>
+          Nossa IA bloqueia fotos da galeria/recicladas, confere o GPS na mancha oficial da cheia das últimas 48h
+          e conecta famílias validadas às ONGs locais (como o Movimento Pró-Criança) e doadores.
+        </p>
+
+        <div class="hero-actions">
+          <button id="homeRequestBtn" class="btn btn-primary btn-lg" type="button">
+            📸 Pedir Ajuda (Captura Ao Vivo)
+          </button>
+          <button id="homeDonateBtn" class="btn btn-glass btn-lg" type="button">
+            🤝 Atender Pedidos (ONG / Doador)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kpi-strip">
+        <div class="kpi-card kpi-ok">
+          <span class="kpi-emoji">🟢</span>
+          <div>
+            <span class="kpi-label">Verificados</span>
+            <strong id="kpiVerificados">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-done">
+          <span class="kpi-emoji">🎁</span>
+          <div>
+            <span class="kpi-label">Entregues</span>
+            <strong id="kpiEntregues">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-fraud">
+          <span class="kpi-emoji">🚫</span>
+          <div>
+            <span class="kpi-label">Fraudes Barradas</span>
+            <strong id="kpiFrauds">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 class="sec-title">🎬 Demonstração de Palco (2 Cenários Antifraude em 1 Clique)</h3>
+      <div class="demo-grid">
+        <button id="demoFraudBtn" class="demo-card demo-fraud" type="button">
+          <strong>🚫 Cenário 1: Tentar Enviar Foto Antiga / Galeria</strong>
+          <p>Simula uma tentativa de golpe subindo imagem da galeria — o motor antifraude bloqueia na hora (422)!</p>
+        </button>
+        <button id="demoLiveBtn" class="demo-card demo-live" type="button">
+          <strong>🟢 Cenário 2: Captura Ao Vivo na Mancha da Cheia</strong>
+          <p>Simula captura ao vivo no Coque/Ibura — a IA aprova com Selo Verificado e conecta ao Movimento Pró-Criança!</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- TELA 2: PEDIDO COM TRIPLA TRAVA ANTIFRAUDE (CELULAR A) -->
+  <main id="requestView" class="container hidden">
+    <div class="split-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>📸 Solicitar Apoio Verificado</h2>
+          <div class="btn-row">
+            <button id="formDemoFraudBtn" class="btn btn-sm btn-danger" type="button">🚫 Foto Antiga</button>
+            <button id="formDemoLiveBtn" class="btn btn-sm btn-primary" type="button">🟢 Ao Vivo</button>
+          </div>
+        </div>
+
+        <form id="requestForm">
+          <div class="form-step">
+            <label class="step-label" for="familyNameInput">1. Nome da família / responsável</label>
+            <input id="familyNameInput" type="text" required maxlength="80" placeholder="Ex.: Família Oliveira (4 pessoas)" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="zoneSelect">2. Localidade (Cruzamento com Mancha da Cheia 48h)</label>
+            <select id="zoneSelect" required></select>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">3. Origem da Foto (Câmera Ao Vivo Obrigatória)</label>
+            <div class="radio-row">
+              <button id="srcLiveBtn" class="hint-btn selected" type="button">📷 Câmera Ao Vivo (Permitido)</button>
+              <button id="srcGalleryBtn" class="hint-btn" type="button">🗂️ Foto da Galeria (Bloqueado)</button>
+            </div>
+            <label class="btn btn-outline file-label" style="margin-top:8px">
+              📷 Capturar Foto do Dano
+              <input id="lossPhotoInput" type="file" accept="image/*" capture="environment" hidden />
+            </label>
+            <img id="lossPreview" class="photo-preview hidden" alt="Prévia da captura" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">4. Principal item perdido</label>
+            <div id="itemButtons" class="hint-grid"></div>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="notesInput">Observação (tamanhos de roupas, crianças...)</label>
+            <textarea id="notesInput" rows="2" maxlength="300" placeholder="Ex.: 1 colchão casal e roupas para criança de 6 anos"></textarea>
+          </div>
+
+          <button id="submitRequestBtn" class="btn btn-primary btn-lg btn-block" type="submit">
+            🛡️ Validar com IA & Publicar Pedido
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div id="auditEmpty" class="empty-state">
+          <span class="empty-icon">🛡️</span>
+          <h3>Auditoria Antifraude em Tempo Real</h3>
+          <p>
+            Envie uma captura ao vivo (ou teste os 2 cenários de palco) para ver o sistema barrar fotos antigas
+            ou aprovar pedidos reais com <strong>🟢 Selo IA: Cheia Atual Verificada</strong>.
+          </p>
+        </div>
+
+        <div id="auditBlocked" class="blocked-box hidden">
+          <span class="blocked-tag">🚫 PEDIDO BLOQUEADO PELO ANTIFRAUDE</span>
+          <h3 id="blockedTitle">Captura Rejeitada</h3>
+          <p id="blockedMessage"></p>
+        </div>
+
+        <div id="auditApproved" class="approved-box hidden">
+          <div class="result-top">
+            <span id="approvedSeal" class="seal-pill">🟢 Selo IA: Cheia Atual Verificada</span>
+            <span id="approvedSource" class="source-pill">🤖 IA Gemini</span>
+          </div>
+          <h3 id="approvedOng" class="ong-title"></h3>
+          <p id="approvedSummary" class="meta-text"></p>
+          <div id="approvedItems" class="items-chips"></div>
+          <button id="goDonateAfterApproveBtn" class="btn btn-primary btn-block" type="button">
+            🤝 Ver no Painel ONG / Doador
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TELA 3: PAINEL ONG / DOADOR + TRANSPARÊNCIA (CELULAR B) -->
+  <main id="donateView" class="container hidden">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>🤝 Painel de Doação & ONG Âncora (Transparência)</h2>
+          <p class="subtext">Apenas pedidos com Selo IA de Cheia Atual Verificada aparecem aqui</p>
+        </div>
+        <button id="refreshDonateBtn" class="btn btn-sm btn-outline" type="button">🔄 Atualizar</button>
+      </div>
+
+      <div class="donor-bar">
+        <input id="donorNameInput" type="text" value="Doador Solidário via Movimento Pró-Criança" placeholder="Nome do doador ou instituição" />
+      </div>
+
+      <div id="requestsList" class="requests-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <button class="bottom-nav-item active" data-view="home" type="button">
+      <span class="bnav-icon">🌿</span>
+      <span>Início</span>
+    </button>
+    <button class="bottom-nav-item" data-view="request" type="button">
+      <span class="bnav-icon">📸</span>
+      <span>Pedir Ajuda</span>
+    </button>
+    <button class="bottom-nav-item" data-view="donate" type="button">
+      <span class="bnav-icon">🤝</span>
+      <span>Doar / ONG</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

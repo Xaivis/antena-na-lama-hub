@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/donations.json
+*.log
+.DS_Store

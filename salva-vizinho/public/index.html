@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Salva-Vizinho IA · Evacuação Assistida (150m)</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="brandHomeBtn" class="brand brand-btn" type="button">
+      <img src="/icon.svg" alt="Salva-Vizinho IA" class="brand-icon" />
+      <div>
+        <h1>Salva-Vizinho IA</h1>
+        <p>Evacuação Assistida · Raio 150m</p>
+      </div>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <button class="nav-tab active" data-view="home" type="button">🌿 Início</button>
+      <button class="nav-tab nav-tab-sos" data-view="sos" type="button">🆘 Pedir Ajuda (SOS)</button>
+      <button class="nav-tab" data-view="guardian" type="button">🛡️ Sou Guardião</button>
+    </nav>
+
+    <div class="status-group">
+      <span id="activeAlertPill" class="pill pill-alert">🚨 0 ativos</span>
+    </div>
+  </header>
+
+  <!-- TELA 1: INÍCIO ILUSTRADO -->
+  <main id="homeView" class="container">
+    <section class="hero-card">
+      <div class="hero-media">
+        <img
+          src="/assets/salvavizinho-hero.jpg"
+          alt="Ilustração de vizinho voluntário ajudando moradora idosa sob chuva até escola segura no Recife"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">🚨 ETAPA DURANTE · REDE SOLIDÁRIA DE 150m</span>
+        <h2>Ninguém fica para trás quando a chuva aperta na barreira.</h2>
+        <p>
+          Com 1 toque no botão SOS, a IA gera um checklist sonoro de 60 segundos para a família
+          e dispara um alerta imediato para os vizinhos guardiões num raio de 150 metros.
+        </p>
+
+        <div class="hero-actions">
+          <button id="homeSosBtn" class="btn btn-sos btn-lg" type="button">
+            🆘 Preciso de Ajuda para Sair
+          </button>
+          <button id="homeGuardianBtn" class="btn btn-glass btn-lg" type="button">
+            🛡️ Modo Vizinho Guardião
+          </button>
+          <button id="homeDemoBtn" class="btn btn-accent" type="button">
+            🎬 Demo Palco (SOS)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kpi-strip">
+        <div class="kpi-card kpi-danger">
+          <span class="kpi-emoji">🚨</span>
+          <div>
+            <span class="kpi-label">SOS Ativos</span>
+            <strong id="kpiAtivos">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-progress">
+          <span class="kpi-emoji">🏃</span>
+          <div>
+            <span class="kpi-label">Em Evacuação</span>
+            <strong id="kpiEmAtendimento">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-safe">
+          <span class="kpi-emoji">🏠</span>
+          <div>
+            <span class="kpi-label">Em Abrigo Seguro</span>
+            <strong id="kpiSeguros">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 class="sec-title">Perfis Prioritários da Rede Comunitária</h3>
+      <div class="profile-grid">
+        <button class="profile-card" data-profile-shortcut="idoso_acamado" type="button">
+          <span>👵</span>
+          <strong>Idoso / Mobilidade Reduzida</strong>
+          <p>Aciona 2 guardiões + checklist de remédios contínuos.</p>
+        </button>
+        <button class="profile-card" data-profile-shortcut="cadeirante" type="button">
+          <span>♿</span>
+          <strong>Pessoa Cadeirante / PCD</strong>
+          <p>Rota acessível sem escadarias até abrigo adaptado.</p>
+        </button>
+        <button class="profile-card" data-profile-shortcut="gestante" type="button">
+          <span>🤰</span>
+          <strong>Gestante / Bebê</strong>
+          <p>Apoio rápido com bolsa do bebê e cartão pré-natal.</p>
+        </button>
+        <button class="profile-card" data-profile-shortcut="familia_criancas" type="button">
+          <span>👧</span>
+          <strong>Família com Crianças</strong>
+          <p>Saída segura acompanhada até a escola mais próxima.</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- TELA 2: SOS EVACUAÇÃO (CELULAR A) -->
+  <main id="sosView" class="container hidden">
+    <div class="split-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>🆘 Acionar Evacuação Assistida</h2>
+          <button id="sosDemoBtn" class="btn btn-sm btn-accent" type="button">🎬 Preencher Demo</button>
+        </div>
+
+        <form id="sosForm">
+          <div class="form-step">
+            <label class="step-label" for="residentNameInput">1. Quem precisa de ajuda? (Nome e referência)</label>
+            <input id="residentNameInput" type="text" required maxlength="80" placeholder="Ex.: Dona Tereza · Casa 14, escadaria da UR-2" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="areaSelect">2. Bairro / Barreira de risco</label>
+            <select id="areaSelect" required></select>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">3. Perfil da família</label>
+            <div id="profileButtons" class="hint-grid"></div>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="notesInput">Observação importante (remédio, oxigênio, escada...)</label>
+            <textarea id="notesInput" rows="2" maxlength="300" placeholder="Ex.: Remédio de pressão na gaveta da sala"></textarea>
+          </div>
+
+          <button id="submitSosBtn" class="btn btn-sos btn-giant btn-block" type="submit">
+            🆘 DISPARAR SOS EVACUAÇÃO AGORA
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div id="checklistEmpty" class="empty-state">
+          <span class="empty-icon">⏱️</span>
+          <h3>Protocolo IA de 60 Segundos</h3>
+          <p>
+            Assim que o botão SOS for acionado, a IA gera um checklist personalizado por voz para a família
+            enquanto os vizinhos guardiões num raio de 150m recebem o alarme.
+          </p>
+        </div>
+
+        <div id="checklistResult" class="hidden">
+          <div class="result-top">
+            <span class="badge-sos">🚨 SOS ENVIADO AOS GUARDIÕES</span>
+            <span id="planSourceBadge" class="badge-source">🤖 IA Gemini</span>
+          </div>
+
+          <h3 id="planShelterTitle" class="shelter-title">Abrigo Seguro</h3>
+          <p id="planDistance" class="meta-line"></p>
+
+          <ol id="planChecklist" class="checklist-ol"></ol>
+
+          <div class="action-row">
+            <button id="speakChecklistBtn" class="btn btn-primary" type="button">🔊 Ouvir Checklist em Voz Alta</button>
+            <button id="goGuardianFromSosBtn" class="btn btn-outline" type="button">🛡️ Abrir Tela do Guardião</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TELA 3: VIZINHO GUARDIÃO (CELULAR B) -->
+  <main id="guardianView" class="container hidden">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>🛡️ Painel do Vizinho Guardião (Raio 150m)</h2>
+          <p class="subtext">Receba chamados próximos em tempo real com distância, abrigo e checklist da IA</p>
+        </div>
+        <div class="action-row">
+          <button id="testSirenBtn" class="btn btn-sm btn-accent" type="button">🔔 Testar Alarme</button>
+          <button id="refreshAlertsBtn" class="btn btn-sm btn-outline" type="button">🔄 Atualizar</button>
+        </div>
+      </div>
+
+      <div class="guardian-bar">
+        <input id="guardianNameInput" type="text" value="Lucas (Guardião Pró-Criança)" placeholder="Seu nome como guardião" />
+      </div>
+
+      <div id="alertsList" class="alerts-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <button class="bottom-nav-item active" data-view="home" type="button">
+      <span class="bnav-icon">🌿</span>
+      <span>Início</span>
+    </button>
+    <button class="bottom-nav-item bottom-nav-sos" data-view="sos" type="button">
+      <span class="bnav-icon">🆘</span>
+      <span>SOS</span>
+    </button>
+    <button class="bottom-nav-item" data-view="guardian" type="button">
+      <span class="bnav-icon">🛡️</span>
+      <span>Guardião</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

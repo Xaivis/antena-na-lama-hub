@@ -1,0 +1,18 @@
+{
+  "name": "EcoTroca nos Canais · RMR",
+  "short_name": "EcoTroca",
+  "description": "Transforme recicláveis separados em casa em vazão livre nos 99 canais do Recife e EcoPontos no comércio do bairro.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef7f5",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

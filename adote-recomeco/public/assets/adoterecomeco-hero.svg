@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Céu e Sol -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1060" cy="135" r="78" fill="#fde047" opacity="0.35"/>
+  <circle cx="1060" cy="135" r="52" fill="#facc15"/>
+
+  <!-- Nuvens suaves -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="260" cy="130" rx="90" ry="30"/>
+    <ellipse cx="315" cy="118" rx="65" ry="26"/>
+    <ellipse cx="760" cy="110" rx="100" ry="32"/>
+    <ellipse cx="830" cy="122" rx="70" ry="24"/>
+  </g>
+
+  <!-- Casario colorido do Recife ao fundo -->
+  <g>
+    <rect x="520" y="250" width="115" height="250" rx="6" fill="#fb923c"/>
+    <rect x="542" y="280" width="28" height="44" rx="14" fill="#fff7ed"/>
+    <rect x="585" y="280" width="28" height="44" rx="14" fill="#fff7ed"/>
+    <rect x="556" y="395" width="44" height="105" rx="6" fill="#9a3412"/>
+
+    <rect x="635" y="220" width="125" height="280" rx="6" fill="#38bdf8"/>
+    <rect x="660" y="255" width="28" height="48" rx="14" fill="#f0f9ff"/>
+    <rect x="708" y="255" width="28" height="48" rx="14" fill="#f0f9ff"/>
+    <rect x="676" y="385" width="46" height="115" rx="6" fill="#075985"/>
+
+    <rect x="760" y="265" width="120" height="235" rx="6" fill="#facc15"/>
+    <rect x="784" y="295" width="28" height="44" rx="14" fill="#fefce8"/>
+    <rect x="828" y="295" width="28" height="44" rx="14" fill="#fefce8"/>
+    <rect x="798" y="400" width="46" height="100" rx="6" fill="#854d0e"/>
+
+    <rect x="880" y="235" width="130" height="265" rx="6" fill="#f472b6"/>
+    <rect x="905" y="270" width="30" height="46" rx="14" fill="#fdf2f8"/>
+    <rect x="955" y="270" width="30" height="46" rx="14" fill="#fdf2f8"/>
+    <rect x="922" y="390" width="48" height="110" rx="6" fill="#9d174d"/>
+
+    <rect x="1010" y="255" width="140" height="245" rx="6" fill="#34d399"/>
+    <rect x="1040" y="290" width="30" height="44" rx="14" fill="#ecfdf5"/>
+    <rect x="1090" y="290" width="30" height="44" rx="14" fill="#ecfdf5"/>
+    <rect x="1058" y="395" width="48" height="105" rx="6" fill="#065f46"/>
+
+    <rect x="1150" y="230" width="130" height="270" rx="6" fill="#f59e0b"/>
+  </g>
+
+  <!-- Calçada e Rua ensolarada -->
+  <rect x="0" y="500" width="1280" height="220" fill="#e2e8f0"/>
+  <rect x="0" y="500" width="1280" height="36" fill="#cbd5e1"/>
+
+  <!-- Escudo Verificado Flutuante (Antifraude IA) -->
+  <g transform="translate(865, 118)">
+    <circle cx="52" cy="56" r="64" fill="#10b981" opacity="0.22"/>
+    <path d="M52 8 L96 24 V56 C96 84 76 102 52 112 C28 102 8 84 8 56 V24 Z" fill="url(#shield)" stroke="#ffffff" stroke-width="5"/>
+    <path d="M32 58 L46 72 L74 42" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Voluntário da ONG entregando colchão novo embalado -->
+  <g transform="translate(650, 355)">
+    <!-- Sombra -->
+    <ellipse cx="120" cy="245" rx="135" ry="18" fill="#94a3b8" opacity="0.5"/>
+    <!-- Voluntário (colete verde-turquesa) -->
+    <circle cx="58" cy="60" r="24" fill="#8d5524"/>
+    <path d="M36 52 Q58 26 80 52" fill="#1c1917"/>
+    <rect x="30" y="88" width="56" height="86" rx="18" fill="#0f766e"/>
+    <rect x="36" y="102" width="44" height="62" rx="10" fill="#14b8a6"/>
+    <rect x="34" y="172" width="20" height="68" rx="8" fill="#1e293b"/>
+    <rect x="62" y="172" width="20" height="68" rx="8" fill="#1e293b"/>
+    <!-- Colchão novo embalado sendo entregue -->
+    <rect x="78" y="96" width="132" height="58" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
+    <line x1="94" y1="114" x2="194" y2="114" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+    <line x1="94" y1="134" x2="174" y2="134" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Caixa de Roupas e Cesta Básica -->
+  <g transform="translate(885, 435)">
+    <rect x="0" y="62" width="84" height="64" rx="8" fill="#d97706" stroke="#92400e" stroke-width="4"/>
+    <rect x="12" y="46" width="60" height="20" rx="6" fill="#38bdf8"/>
+    <rect x="26" y="34" width="44" height="16" rx="6" fill="#f43f5e"/>
+    <rect x="92" y="76" width="70" height="50" rx="8" fill="#16a34a" stroke="#166534" stroke-width="4"/>
+    <circle cx="114" cy="70" r="12" fill="#facc15"/>
+    <circle cx="136" cy="68" r="12" fill="#fb923c"/>
+  </g>
+
+  <!-- Família Recifense recebendo com sorriso -->
+  <g transform="translate(1030, 355)">
+    <ellipse cx="90" cy="245" rx="105" ry="18" fill="#94a3b8" opacity="0.5"/>
+    <!-- Mãe -->
+    <circle cx="52" cy="64" r="23" fill="#a1623b"/>
+    <circle cx="52" cy="52" r="24" fill="#292524"/>
+    <circle cx="52" cy="66" r="20" fill="#a1623b"/>
+    <rect x="28" y="90" width="48" height="86" rx="18" fill="#f43f5e"/>
+    <rect x="33" y="174" width="16" height="66" rx="7" fill="#0369a1"/>
+    <rect x="55" y="174" width="16" height="66" rx="7" fill="#0369a1"/>
+    <!-- Criança -->
+    <circle cx="122" cy="116" r="18" fill="#8d5524"/>
+    <rect x="103" y="136" width="38" height="58" rx="14" fill="#facc15"/>
+    <rect x="108" y="192" width="12" height="46" rx="6" fill="#0f766e"/>
+    <rect x="124" y="192" width="12" height="46" rx="6" fill="#0f766e"/>
+  </g>
+</svg>

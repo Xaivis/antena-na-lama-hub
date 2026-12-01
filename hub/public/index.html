@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Hub Antena na Lama · Hackathon Devs Criam com IA</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon.svg" alt="Hub Antena na Lama" class="brand-icon" />
+      <div>
+        <h1>Hub · Antena na Lama</h1>
+        <p>Hackathon APONTI Academy · REC'n'Play 2026</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">🔄 Atualizar Status</button>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="badge-hero">📡 CENTRAL DE SOLUÇÕES · RMR × MANGUEBEAT</span>
+        <h2>Todos os aplicativos do ecossistema, organizados por etapa da chuva.</h2>
+        <p>
+          Acompanhe e abra todas as <strong>5 soluções prontas</strong> das <strong>Etapas 1 (Prévia)</strong>,
+          <strong>2 (Durante)</strong> e <strong>3 (Depois)</strong> do Desafio Antena na Lama em um só lugar!
+        </p>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-emoji">🚀</span>
+          <div>
+            <span class="kpi-label">Implementados</span>
+            <strong id="kpiImplemented">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-online">
+          <span class="kpi-emoji">🟢</span>
+          <div>
+            <span class="kpi-label">Online Agora</span>
+            <strong id="kpiOnline">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-planned">
+          <span class="kpi-emoji">🚧</span>
+          <div>
+            <span class="kpi-label">Em Aberto</span>
+            <strong id="kpiPlanned">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Progresso do Portfólio Antena na Lama</span>
+          <strong id="progressLabel">0 / 5 soluções</strong>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stage-filters" role="group" aria-label="Filtrar por etapa">
+      <button class="filter-pill active" data-stage-filter="" type="button">Todas as Etapas</button>
+      <button class="filter-pill" data-stage-filter="etapa-1" type="button">🟢 Etapa 1 · Prévia</button>
+      <button class="filter-pill" data-stage-filter="etapa-2" type="button">🟢 Etapa 2 · Durante</button>
+      <button class="filter-pill" data-stage-filter="etapa-3" type="button">🟢 Etapa 3 · Depois</button>
+    </div>
+
+    <div id="stagesContainer" class="stages-container"></div>
+  </main>
+
+  <!-- Modal de Escopo Planejado (Etapas 2 e 3) -->
+  <div id="scopeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalBadge" class="status-tag status-open">🚧 Em aberto</span>
+          <h3 id="modalTitle">Nome do Projeto</h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-block">
+          <h4>🎯 Problema na RMR</h4>
+          <p id="modalProblem"></p>
+        </div>
+        <div class="modal-block">
+          <h4>🤖 Como a IA vai atuar</h4>
+          <p id="modalAi"></p>
+        </div>
+        <div class="modal-block">
+          <h4>🎬 Demo de Palco Planejada</h4>
+          <p id="modalDemo"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

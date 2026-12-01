@@ -1,0 +1,15 @@
+{
+  "name": "corta-boato-climatico",
+  "version": "1.0.0",
+  "description": "MVP Corta-Boato Climático — Verificador Multimodal de Alertas e Boatos da RMR (Hackathon APONTI Academy / REC'n'Play 2026)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

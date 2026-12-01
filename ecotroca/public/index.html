@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>EcoTroca nos Canais · Economia Circular + IA (RMR)</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="brandHomeBtn" class="brand brand-btn" type="button" aria-label="Voltar para o início">
+      <img src="/icon.svg" alt="EcoTroca" class="brand-icon" />
+      <div>
+        <h1>EcoTroca nos Canais</h1>
+        <p>Economia Circular · Antena na Lama</p>
+      </div>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <button class="nav-tab active" data-view="home" type="button">🌿 Início</button>
+      <button class="nav-tab" data-view="scan" type="button">📸 Escanear</button>
+      <button class="nav-tab" data-view="collector" type="button">🛵 Colaborador</button>
+      <button class="nav-tab" data-view="wallet" type="button">🎟️ Trocas</button>
+    </nav>
+
+    <div class="status-group">
+      <span id="headerPointsPill" class="pill pill-points">🪙 0 pts</span>
+      <span id="connectionBadge" class="pill pill-online">● Online</span>
+    </div>
+  </header>
+
+  <!-- TELA 1: INÍCIO ILUSTRADO -->
+  <main id="homeView" class="view-container">
+    <section class="hero-card">
+      <div class="hero-media">
+        <img
+          src="/assets/ecotroca-hero.jpg"
+          alt="Ilustração do EcoTroca nos Canais no Recife mostrando moradores entregando recicláveis separados para um colaborador com bicicleta cargueira"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="manguebeat-badge">♻️ 99 CANAIS LIVRES · ECONOMIA CIRCULAR + IA</span>
+        <h2>Antes do plástico entupir o canal, ele vira crédito no seu bairro.</h2>
+        <p>
+          Separe garrafas PET, latinhas e papelão, tire 1 foto pelo celular e nossa IA conta os itens,
+          calcula a água livre no canal, aciona o colaborador local e credita EcoPontos na hora.
+        </p>
+
+        <div class="hero-actions">
+          <button id="homeScanBtn" class="btn btn-primary btn-lg" type="button">
+            📸 Fotografar Recicláveis
+          </button>
+          <button id="homeDemoBtn" class="btn btn-accent btn-lg" type="button">
+            🎬 Demo Palco (PET + Latas)
+          </button>
+          <button id="homeCollectorBtn" class="btn btn-glass" type="button">
+            🛵 Painel do Colaborador
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>Impacto Evitado nos Canais da RMR</h3>
+        <span class="hint">Atualizado em tempo real</span>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-emoji">🧴</span>
+          <div>
+            <span class="kpi-label">Itens Salvos</span>
+            <strong id="kpiItems">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-water">
+          <span class="kpi-emoji">💧</span>
+          <div>
+            <span class="kpi-label">Vazão Livre (L)</span>
+            <strong id="kpiLiters">0L</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-points">
+          <span class="kpi-emoji">🪙</span>
+          <div>
+            <span class="kpi-label">Seus EcoPontos</span>
+            <strong id="kpiPoints">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>O que você separou hoje?</h3>
+        <span class="hint">Toque para abrir a câmera já configurada</span>
+      </div>
+      <div class="shortcut-grid">
+        <button class="shortcut-card shortcut-pet" data-material-shortcut="pet" type="button">
+          <span class="shortcut-icon">🧴</span>
+          <strong>Garrafas PET</strong>
+          <p>8 EcoPontos por unidade · 3,5L de vazão preservados no canal.</p>
+          <span class="shortcut-cta">Fotografar agora →</span>
+        </button>
+
+        <button class="shortcut-card shortcut-aluminio" data-material-shortcut="aluminio" type="button">
+          <span class="shortcut-icon">🥫</span>
+          <strong>Latinhas de Alumínio</strong>
+          <p>10 EcoPontos por unidade · Alta demanda em cooperativas do bairro.</p>
+          <span class="shortcut-cta">Fotografar agora →</span>
+        </button>
+
+        <button class="shortcut-card shortcut-plastico" data-material-shortcut="plastico_rigido" type="button">
+          <span class="shortcut-icon">🪣</span>
+          <strong>Plástico Rígido</strong>
+          <p>12 EcoPontos por unidade · Evita bloqueio direto em bocas de lobo.</p>
+          <span class="shortcut-cta">Fotografar agora →</span>
+        </button>
+
+        <button class="shortcut-card shortcut-papelao" data-material-shortcut="papelao" type="button">
+          <span class="shortcut-icon">📦</span>
+          <strong>Papelão Seco</strong>
+          <p>6 EcoPontos por unidade · Mantém galerias limpas antes da chuva.</p>
+          <span class="shortcut-cta">Fotografar agora →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- TELA 2: ESCANEAR RECICLÁVEIS COM IA -->
+  <main id="scanView" class="view-container hidden">
+    <div class="split-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>📸 Escanear Recicláveis com IA</h2>
+          <button id="scanDemoBtn" class="btn btn-sm btn-accent" type="button">🎬 Foto Demo</button>
+        </div>
+
+        <form id="scanForm" class="scan-form">
+          <div class="form-step">
+            <label class="step-label">1. Tire uma foto dos recicláveis separados</label>
+            <div class="photo-actions">
+              <label class="btn btn-primary file-label">
+                📷 Abrir Câmera / Galeria
+                <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+              </label>
+            </div>
+            <img id="photoPreview" class="photo-preview hidden" alt="Prévia dos recicláveis" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="neighborhoodSelect">2. Bairro / Canal próximo</label>
+            <div class="geo-row">
+              <select id="neighborhoodSelect" required></select>
+              <button id="useGpsBtn" class="btn btn-outline" type="button">📍 GPS</button>
+            </div>
+            <small id="gpsStatus" class="gps-status">Coordenadas do bairro selecionadas.</small>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">3. Material predominante (ajuda no modo offline/fallback)</label>
+            <div id="materialHints" class="hint-grid"></div>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="residentNameInput">Seu nome / referência para o colaborador</label>
+            <input id="residentNameInput" type="text" maxlength="60" placeholder="Ex.: Ivis · Rua do Canal, nº 42" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label" for="notesInput">Observação rápida (opcional)</label>
+            <textarea id="notesInput" rows="2" maxlength="300" placeholder="Ex.: 2 sacolas na portaria após 14h"></textarea>
+          </div>
+
+          <button id="submitScanBtn" class="btn btn-primary btn-lg btn-block" type="submit">
+            🤖 Contar Recicláveis & Calcular Vazão
+          </button>
+        </form>
+      </section>
+
+      <section id="scanResultCard" class="card result-card">
+        <div id="scanResultEmpty" class="empty-state">
+          <span class="empty-icon">♻️</span>
+          <h3>Pronto para contar seu lote!</h3>
+          <p>
+            Envie uma foto (ou clique em <strong>🎬 Foto Demo</strong>) para ver a IA contar os recicláveis,
+            calcular quantos litros de vazão você salvou no canal e creditar seus EcoPontos.
+          </p>
+        </div>
+
+        <div id="scanResultContent" class="hidden">
+          <div class="result-top">
+            <span id="resultSourceBadge" class="badge-source">🤖 IA Gemini Vision</span>
+            <span id="resultPointsBadge" class="badge-points">+0 EcoPontos</span>
+          </div>
+
+          <h3 id="resultHeadline" class="result-headline"></h3>
+          <p id="resultSummary" class="result-summary"></p>
+
+          <div class="impact-metrics">
+            <div class="impact-box">
+              <span>Itens Contados</span>
+              <strong id="resultTotalItems">0</strong>
+            </div>
+            <div class="impact-box">
+              <span>Peso Estimado</span>
+              <strong id="resultWeight">0 kg</strong>
+            </div>
+            <div class="impact-box impact-box-water">
+              <span>Vazão Salva</span>
+              <strong id="resultLiters">0L</strong>
+            </div>
+          </div>
+
+          <div id="resultBreakdown" class="breakdown-list"></div>
+
+          <div class="result-actions">
+            <button id="speakImpactBtn" class="btn btn-outline" type="button">🔊 Ouvir Impacto</button>
+            <button id="goCollectorAfterScanBtn" class="btn btn-primary" type="button">🛵 Ver Chamado no Colaborador</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TELA 3: PAINEL DO COLABORADOR / COOPERATIVA -->
+  <main id="collectorView" class="view-container hidden">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>🛵 Painel do Colaborador & Cooperativas</h2>
+          <p class="subtext">Chamados de coleta gerados em tempo real pelos moradores da RMR</p>
+        </div>
+        <button id="refreshCollectorBtn" class="btn btn-outline btn-sm" type="button">🔄 Atualizar</button>
+      </div>
+
+      <div class="collector-bar">
+        <input
+          id="collectorNameInput"
+          type="text"
+          value="Coop. Recicla Capibaribe"
+          aria-label="Nome do colaborador ou cooperativa"
+          placeholder="Seu nome ou cooperativa"
+        />
+        <div class="filter-chips">
+          <button class="chip active" data-status-filter="" type="button">Todos</button>
+          <button class="chip" data-status-filter="pendente" type="button">🟡 Pendentes</button>
+          <button class="chip" data-status-filter="em_rota" type="button">🛵 Em Rota</button>
+          <button class="chip" data-status-filter="coletado" type="button">✅ Coletados</button>
+        </div>
+      </div>
+
+      <div id="collectionsList" class="collections-list"></div>
+    </section>
+  </main>
+
+  <!-- TELA 4: CARTEIRA & TROCAS NO BAIRRO -->
+  <main id="walletView" class="view-container hidden">
+    <section class="wallet-hero">
+      <div>
+        <span class="wallet-tag">🪙 Carteira Comunitária · EcoTroca</span>
+        <h2 id="walletBalanceBig">0 EcoPontos</h2>
+        <p id="walletEarnedSub">Total acumulado salvando os canais do Recife: 0 pts</p>
+      </div>
+      <button id="walletEarnMoreBtn" class="btn btn-accent" type="button">📸 Ganhar Mais Pontos</button>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>Troque no Comércio e Cultura do Bairro</h3>
+        <span class="hint">Emissão instantânea de voucher</span>
+      </div>
+      <div id="rewardsGrid" class="rewards-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>Meus Vouchers Resgatados</h3>
+      </div>
+      <div id="vouchersList" class="vouchers-list"></div>
+    </section>
+  </main>
+
+  <!-- Navegação Inferior Mobile -->
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <button class="bottom-nav-item active" data-view="home" type="button">
+      <span class="bnav-icon">🌿</span>
+      <span>Início</span>
+    </button>
+    <button class="bottom-nav-item bottom-nav-fab" data-view="scan" type="button">
+      <span class="bnav-icon">📸</span>
+      <span>Escanear</span>
+    </button>
+    <button class="bottom-nav-item" data-view="collector" type="button">
+      <span class="bnav-icon">🛵</span>
+      <span>Colaborador</span>
+    </button>
+    <button class="bottom-nav-item" data-view="wallet" type="button">
+      <span class="bnav-icon">🎟️</span>
+      <span>Trocas</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

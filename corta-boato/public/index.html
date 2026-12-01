@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0369a1" />
+  <title>Corta-Boato Climático · Fato vs. Boato na RMR</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="brandHomeBtn" class="brand brand-btn" type="button">
+      <img src="/icon.svg" alt="Corta-Boato Climático" class="brand-icon" />
+      <div>
+        <h1>Corta-Boato Climático</h1>
+        <p>Verificador Oficial · APAC / Defesa Civil / Maré</p>
+      </div>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <button class="nav-tab active" data-view="home" type="button">🌿 Início</button>
+      <button class="nav-tab" data-view="verify" type="button">🔍 Verificar Agora</button>
+      <button class="nav-tab" data-view="bulletin" type="button">📡 Boletim Oficial</button>
+    </nav>
+
+    <div class="status-group">
+      <span class="pill pill-official">📡 APAC 42mm</span>
+    </div>
+  </header>
+
+  <!-- TELA 1: INÍCIO ILUSTRADO -->
+  <main id="homeView" class="container">
+    <section class="hero-card">
+      <div class="hero-media">
+        <img
+          src="/assets/cortaboato-hero.jpg"
+          alt="Ilustração do Corta-Boato Climático com escudo verificador sobre as pontes do Recife"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge">🛡️ ETAPA DURANTE · CHECAGEM EM 5 SEGUNDOS</span>
+        <h2>Recebeu um áudio ou vídeo de enchente no WhatsApp? Cheque antes de repassar.</h2>
+        <p>
+          Nossa IA cruza mensagens, prints e áudios com o boletim oficial da APAC, Defesa Civil,
+          CTTU e Tábua de Marés, gerando um card verificado para acalmar o grupo do bairro.
+        </p>
+
+        <div class="hero-actions">
+          <button id="homeVerifyBtn" class="btn btn-primary btn-lg" type="button">
+            🔍 Checar Mensagem ou Print
+          </button>
+          <button id="homeBulletinBtn" class="btn btn-glass btn-lg" type="button">
+            📡 Ver Boletim Oficial de Hoje
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kpi-strip">
+        <div class="kpi-card kpi-falso">
+          <span class="kpi-emoji">🔴</span>
+          <div>
+            <span class="kpi-label">Boatos Barrados</span>
+            <strong id="kpiFalsos">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-antigo">
+          <span class="kpi-emoji">🟡</span>
+          <div>
+            <span class="kpi-label">Vídeos Antigos</span>
+            <strong id="kpiAntigos">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card kpi-ok">
+          <span class="kpi-emoji">🟢</span>
+          <div>
+            <span class="kpi-label">Fatos Confirmados</span>
+            <strong id="kpiConfirmados">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 class="sec-title">🎬 Demos Rápidas de Palco (1 clique para testar)</h3>
+      <div id="homeDemoGrid" class="demo-grid"></div>
+    </section>
+  </main>
+
+  <!-- TELA 2: VERIFICADOR MULTIMODAL -->
+  <main id="verifyView" class="container hidden">
+    <div class="split-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>🔍 Checar Alerta / Mídia do WhatsApp</h2>
+        </div>
+
+        <form id="verifyForm">
+          <div class="form-step">
+            <label class="step-label" for="claimText">1. Cole o texto encaminhado ou digite o que o áudio diz</label>
+            <textarea
+              id="claimText"
+              rows="4"
+              maxlength="1200"
+              placeholder="Ex.: Estão dizendo no grupo que a ponte do Capibaribe caiu agora..."
+            ></textarea>
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">2. Opcional: suba um print ou foto suspeita</label>
+            <label class="btn btn-outline file-label">
+              🖼️ Anexar Print / Foto
+              <input id="claimImage" type="file" accept="image/*" hidden />
+            </label>
+            <img id="imagePreview" class="photo-preview hidden" alt="Prévia do print enviado" />
+          </div>
+
+          <div class="form-step">
+            <label class="step-label">Ou teste um cenário de palco:</label>
+            <div id="verifyDemoButtons" class="demo-chip-row"></div>
+          </div>
+
+          <button id="submitVerifyBtn" class="btn btn-primary btn-lg btn-block" type="submit">
+            🛡️ Verificar com IA & Dados Oficiais
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div id="resultEmpty" class="empty-state">
+          <span class="empty-icon">🛡️</span>
+          <h3>Card "Fato vs. Boato"</h3>
+          <p>
+            Envie uma mensagem ou escolha um cenário de palco para receber o selo
+            <strong>🟢 Confirmado</strong>, <strong>🟡 Mídia Antiga</strong> ou <strong>🔴 Boato Falso</strong>
+            pronto para devolver no WhatsApp.
+          </p>
+        </div>
+
+        <div id="resultBox" class="hidden">
+          <div id="verdictBanner" class="verdict-banner">
+            <span id="verdictBadge" class="verdict-badge">🔴 BOATO FALSO</span>
+            <span id="verdictSource" class="source-pill">🤖 IA Gemini</span>
+          </div>
+
+          <h3 id="verdictTitle" class="verdict-title"></h3>
+          <p id="verdictExplanation" class="verdict-text"></p>
+
+          <div class="guidance-box">
+            <strong>✅ Orientação Segura:</strong>
+            <p id="verdictGuidance"></p>
+          </div>
+
+          <div class="action-row">
+            <button id="speakVerdictBtn" class="btn btn-outline" type="button">🔊 Ouvir</button>
+            <button id="whatsappShareBtn" class="btn btn-whatsapp" type="button">📲 Compartilhar no WhatsApp</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <h3 class="sec-title">Checagens Recentes na Comunidade</h3>
+      <div id="checksHistory" class="history-list"></div>
+    </section>
+  </main>
+
+  <!-- TELA 3: BOLETIM OFICIAL DO DIA -->
+  <main id="bulletinView" class="container hidden">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>📡 Boletim Oficial de Referência (RMR)</h2>
+          <p id="bulletinUpdated" class="subtext"></p>
+        </div>
+      </div>
+
+      <div class="bulletin-grid">
+        <div class="bulletin-box">
+          <h4>🌧️ Chuva (APAC)</h4>
+          <p id="bulletinRain"></p>
+        </div>
+        <div class="bulletin-box">
+          <h4>🌊 Tábua de Marés</h4>
+          <p id="bulletinTide"></p>
+        </div>
+      </div>
+
+      <div class="bulletin-box" style="margin-top:12px">
+        <h4>🌉 Situação Oficial de Pontes, Barragens e Vias</h4>
+        <ul id="bulletinInfra" class="bulletin-list"></ul>
+      </div>
+
+      <div class="bulletin-box" style="margin-top:12px">
+        <h4>☎️ Canais Oficiais</h4>
+        <ul id="bulletinChannels" class="bulletin-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação mobile">
+    <button class="bottom-nav-item active" data-view="home" type="button">
+      <span class="bnav-icon">🌿</span>
+      <span>Início</span>
+    </button>
+    <button class="bottom-nav-item" data-view="verify" type="button">
+      <span class="bnav-icon">🔍</span>
+      <span>Verificar</span>
+    </button>
+    <button class="bottom-nav-item" data-view="bulletin" type="button">
+      <span class="bnav-icon">📡</span>
+      <span>Boletim</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
