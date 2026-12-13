@@ -113,24 +113,39 @@
 }
 
 .eco-drawer-brand-badge {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
+  line-height: 1;
   flex: 0 0 auto;
+  overflow: hidden;
 }
 
-.eco-drawer-brand strong {
+.eco-drawer-brand-badge.is-img {
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.eco-icon-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.eco-drawer-brand > div strong {
   display: block;
   font-size: 0.98rem;
   line-height: 1.15;
 }
 
-.eco-drawer-brand span {
+.eco-drawer-brand > div span {
   display: block;
   font-size: 0.74rem;
   opacity: 0.86;
@@ -225,7 +240,18 @@
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
+  line-height: 1;
   flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.eco-nav-emoji.is-img {
+  background: transparent;
+}
+
+.eco-nav-link.is-active .eco-nav-emoji.is-img {
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
 .eco-nav-link.is-active .eco-nav-emoji {

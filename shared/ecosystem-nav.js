@@ -1,9 +1,11 @@
 (function initEcosystemNav() {
+  const HUB_ICON_URL = '/shared/hub-icon.svg';
+
   const HUB_ITEM = {
     id: 'hub',
     name: 'Hub · Antena na Lama',
     subtitle: 'Voltar ao painel central',
-    emoji: '📡',
+    iconUrl: HUB_ICON_URL,
     port: 3000
   };
 
@@ -93,13 +95,17 @@
       .filter(Boolean)
       .join(' ');
 
+    const visualHtml = item.iconUrl
+      ? `<img src="${item.iconUrl}" alt="" class="eco-icon-img" />`
+      : item.emoji;
+
     return `
       <a
         class="${classes}"
         href="${buildUrl(item.port)}"
         ${isCurrent ? 'aria-current="page"' : ''}
       >
-        <span class="eco-nav-emoji" aria-hidden="true">${item.emoji}</span>
+        <span class="eco-nav-emoji${item.iconUrl ? ' is-img' : ''}" aria-hidden="true">${visualHtml}</span>
         <span class="eco-nav-text">
           <span class="eco-nav-title">${title}</span>
           <span class="eco-nav-sub">${item.subtitle}</span>
@@ -169,7 +175,9 @@
     drawer.innerHTML = `
       <div class="eco-drawer-header">
         <div class="eco-drawer-brand">
-          <span class="eco-drawer-brand-badge" aria-hidden="true">📡</span>
+          <span class="eco-drawer-brand-badge is-img" aria-hidden="true">
+            <img src="${HUB_ICON_URL}" alt="" class="eco-icon-img" />
+          </span>
           <div>
             <strong>Antena na Lama</strong>
             <span>Ecossistema REC'n'Play 2026</span>
