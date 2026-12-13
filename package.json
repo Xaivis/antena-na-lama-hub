@@ -1,0 +1,14 @@
+{
+  "name": "antena-na-lama-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Monorepo do Hub Central e soluções com IA — Hackathon APONTI Academy (REC'n'Play 2026)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:env": "node scripts/setup.mjs --env-only",
+    "setup:start": "node scripts/setup.mjs --start",
+    "start": "npm start --prefix hub",
+    "start:hub-only": "npm run start:hub-only --prefix hub"
+  }
+}

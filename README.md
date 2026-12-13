@@ -13,14 +13,24 @@ Monorepo completo das soluções criadas para o **Hackathon APONTI Academy: Devs
 | **2. Durante** *(Alertar e Proteger)* | **2.2 Corta-Boato Climático** | `3018` | `corta-boato/` |
 | **3. Depois** *(Mobilizar e Recuperar)* | **3.1 Adote um Recomeço Verificado** | `3019` | `adote-recomeco/` |
 
-## 🚀 Como Rodar Tudo com 1 Único Comando
+## 🚀 Como Instalar e Rodar Tudo Localmente
+
+Na raiz do repositório:
 
 ```bash
-cd hub
-npm install
+# 1. Instalar dependências de todas as pastas e criar arquivos .env a partir de .env.example
+npm run setup
+
+# 2. Subir o Hub Central e todas as soluções ativas
 npm start
 ```
 
-*(Instale as dependências nas subpastas desejadas com `npm install` se estiver clonando pela primeira vez e configure `.env` a partir de `.env.example` para ativar a Gemini API.)*
+Ou, em um único comando (instala e já sobe tudo):
+
+```bash
+npm run setup:start
+```
+
+*(Opcional: preencha `GEMINI_API_KEY` nos arquivos `.env` gerados nas subpastas para ativar a Gemini API; sem a chave, os apps usam o fallback automático.)*
 
 Acesse o Hub Central em **`http://localhost:3000`**.
