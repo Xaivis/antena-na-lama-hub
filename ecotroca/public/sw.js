@@ -1,9 +1,11 @@
-const CACHE_NAME = 'ecotroca-v3';
+const CACHE_NAME = 'ecotroca-v4';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/shared/ecosystem-nav.css',
+  '/shared/ecosystem-nav.js',
   '/manifest.json',
   '/icon.svg',
   '/assets/ecotroca-hero.jpg'

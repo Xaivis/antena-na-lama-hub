@@ -16,6 +16,7 @@ export function createApp(options = {}) {
   const aiMode = options.aiMode || (process.env.GEMINI_API_KEY ? 'gemini' : 'fallback');
 
   app.use(express.json({ limit: '10mb' }));
+  app.use('/shared', express.static(path.resolve(__dirname, '../../shared')));
   app.use(express.static(path.resolve(__dirname, '../public')));
 
   app.use('/api', createApiRouter({ repository, analyzeRecyclables, aiMode }));

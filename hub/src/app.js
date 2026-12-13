@@ -14,6 +14,7 @@ export function createHubApp(options = {}) {
   const stages = options.stages || HACKATHON_STAGES;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
 
+  app.use('/shared', express.static(path.join(WORKSPACE_ROOT, 'shared')));
   app.use(express.static(path.resolve(__dirname, '../public')));
 
   // Serve as capas ilustradas direto das pastas dos projetos ativos
